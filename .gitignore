@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+
+# IDE
+.idea/
+*.iml
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.egg-info/
+
+# Large binary files
+*.zip
+*.rar
+*.exe
+*.dll
+*.so
+*.dylib
+
+# EEG data (too large)
+eeg_data/*.csv
+
+# Git inside subfolders
+class_ssvep_control_car-2.0/class_ssvep_control_tello/.git/
+
+# Processing IDE (too large)
+processing3.5.3安装包补丁包/
+
+# OpenBCI GUI libraries (too large)
+openbci升级版放大器资料/OpenBCI_GUI/libraries/
+openbci升级版放大器资料/pylsl-master1/pylsl-master/pylsl/*.dll
+openbci升级版放大器资料/pylsl-master1/pylsl-master/pylsl/*.so
+openbci升级版放大器资料/pylsl-master1/pylsl-master/pylsl/*.dylib
