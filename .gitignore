@@ -25,6 +25,14 @@ dist/
 
 # EEG data (too large)
 eeg_data/*.csv
+**/eeg_data/*.csv
+
+# Virtual environments
+.venv/
+linux/.venv/
+
+# Runtime data
+.runtime/
 
 # Git inside subfolders
 class_ssvep_control_car-2.0/class_ssvep_control_tello/.git/

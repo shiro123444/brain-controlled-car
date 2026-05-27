@@ -1,0 +1,7 @@
+psychopy
+mne
+pandas
+numpy
+scikit-learn
+pylsl
+djitellopy

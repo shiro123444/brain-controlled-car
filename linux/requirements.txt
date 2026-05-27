@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+scikit-learn
+mne
+pylsl
+pyserial
+psychopy
+djitellopy
