@@ -17,6 +17,15 @@
 ## 项目结构
 
 ```
+├── windows/                        # 官方原始代码（Windows）
+│   ├── BCIduino_500hz.py           # BCIduino脑电板驱动（8ch, 500Hz, LSL推流）
+│   ├── class_ssvep_control_tello/
+│   │   ├── model.py                # 官方FBCCA算法（3子带，4谐波）
+│   │   ├── ssvep_car.py            # PsychoPy脑控小车
+│   │   ├── offline_classify.py     # 比赛离线8类分类脚本
+│   │   ├── lsl_received_data.py    # LSL数据接收
+│   │   └── requirements.txt        # Python依赖
+│   └── Brduino用户使用手册 v2.1.pdf # 硬件手册
 ├── linux/                          # Linux/麒麟系统适配（改进版）
 │   ├── bridge/
 │   │   ├── bci_lsl_bridge.py       # BCIduino LSL桥接（兼容旧协议）
@@ -39,20 +48,8 @@
 │   ├── requirements.txt            # Linux依赖
 │   ├── README.md                   # Linux使用说明
 │   └── TOPOLOGY.md                 # 系统拓扑与设备连接
-├── windows/                        # Windows原始版本
-│   └── class_ssvep_control_tello/
-│       ├── model.py                # 原始FBCCA算法
-│       ├── ssvep_car.py            # PsychoPy脑控小车
-│       ├── lsl_received_data.py    # LSL数据接收
-│       └── requirements.txt        # Windows依赖
-├── class_ssvep_control_car-2.0/    # 原始代码（含离线分类）
-│   └── class_ssvep_control_tello/
-│       ├── offline_classify.py     # 比赛离线8类分类脚本
-│       └── ...
-├── sketch_nov14a/
-│   └── sketch_nov14a.ino           # Arduino小车固件
-├── BCIduino_500hz.py               # BCIduino脑电板驱动（Windows, LSL推流）
-└── Brduino用户使用手册 v2.1.pdf     # 硬件手册
+└── firmware/
+    └── sketch_nov14a.ino           # Arduino小车固件（双平台共用）
 ```
 
 ## 算法改进（Linux版）
@@ -87,8 +84,8 @@
 ```bash
 cd windows/class_ssvep_control_tello
 pip install -r requirements.txt
-python ../../BCIduino_500hz.py        # 终端1：启动脑电流
-python ssvep_car.py                   # 终端2：启动脑控
+python ../BCIduino_500hz.py          # 终端1：启动脑电流
+python ssvep_car.py                  # 终端2：启动脑控
 ```
 
 ### Linux/麒麟
@@ -111,8 +108,8 @@ CAR_PORT=/dev/rfcomm0 bash scripts/run_car.sh
 ### 烧录小车固件
 
 ```bash
-arduino-cli compile --fqbn arduino:avr:nano sketch_nov14a/
-arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano sketch_nov14a/
+arduino-cli compile --fqbn arduino:avr:nano firmware/
+arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano firmware/
 ```
 
 注意：烧录时需断开蓝牙模块的TX线。
@@ -120,7 +117,7 @@ arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano sketch_nov14a/
 ### 比赛离线分类
 
 ```bash
-cd class_ssvep_control_car-2.0/class_ssvep_control_tello
+cd windows/class_ssvep_control_tello
 python offline_classify.py --data_dir ./competition_data --output results.txt --fs 500
 ```
 
